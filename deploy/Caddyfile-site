@@ -1,0 +1,13 @@
+# Append to ~/media/caddy/Caddyfile (and the copy in homelab/config/Caddyfile).
+# Also add schedule.cadensantiago.com to DOMAINS in the cloudflare-ddns service.
+schedule.cadensantiago.com {
+	import hardening
+	# The PocketBase admin (superuser) UI and login API answer only from the home LAN or
+	# Tailscale; from the internet they look like they don't exist.
+	@admin {
+		path /_/* /api/collections/_superusers/*
+		not remote_ip 10.0.0.0/24 100.64.0.0/10
+	}
+	respond @admin 404
+	reverse_proxy schedule:8090
+}

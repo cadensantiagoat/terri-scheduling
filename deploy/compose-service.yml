@@ -1,0 +1,13 @@
+# Paste this service into ~/media/compose.yml on the media VM (under `services:`).
+# It assumes this repo is cloned at ~/terri-scheduling, next to ~/media.
+# It joins the same default network as Caddy, so Caddy reaches it as http://schedule:8090.
+# No ports are published: the only way in is through Caddy.
+
+  schedule:
+    build: ../terri-scheduling
+    container_name: schedule
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - ./schedule/pb_data:/pb/pb_data   # the database; back this folder up (README › Backups)
+    restart: unless-stopped
