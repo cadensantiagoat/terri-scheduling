@@ -1,0 +1,5 @@
+# Local PocketBase data (database, logs). Never commit: it holds staff names and phone numbers.
+pb_data/
+pocketbase
+node_modules/
+.DS_Store
