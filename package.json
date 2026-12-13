@@ -1,0 +1,8 @@
+{
+  "name": "terri-scheduling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

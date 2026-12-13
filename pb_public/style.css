@@ -1,0 +1,96 @@
+/* style.css — one stylesheet, no framework.
+   Layout: on wide screens the week is 7 columns (one per day, shift blocks stacked inside);
+   under 900px the days stack into one scrolling list, which reads well on a phone.
+   Colors: red = short-staffed, green = covered, amber = 7-day-rule warning. Follows the
+   device's light/dark setting. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f5f5f4; --card: #fff; --text: #1c1917; --muted: #6b6560; --line: #e2e0dd;
+  --accent: #2563eb; --bad: #b91c1c; --bad-bg: #fee2e2; --good: #15803d; --good-bg: #dcfce7;
+  --warn: #92400e; --warn-bg: #fef3c7;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1917; --card: #292524; --text: #f5f5f4; --muted: #a8a29e; --line: #44403c;
+    --accent: #60a5fa; --bad: #fca5a5; --bad-bg: #450a0a; --good: #86efac; --good-bg: #052e16;
+    --warn: #fcd34d; --warn-bg: #451a03;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+main { padding: 12px; max-width: 1600px; margin: 0 auto; }
+h1, h2, h3 { margin: 0 0 8px; } h2 { font-size: 1.2rem; } h3 { font-size: 1rem; margin-top: 12px; }
+.muted { color: var(--muted); font-size: .9em; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+
+button, .button {
+  font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); cursor: pointer; text-decoration: none; display: inline-block;
+}
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.link { border: 0; background: none; color: var(--accent); padding: 4px; }
+.danger { color: var(--bad) !important; }
+button.x { border: 0; background: none; color: var(--muted); padding: 0 4px; font-size: 1.1em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input, select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+input.narrow { width: 5em; }
+label { display: flex; flex-direction: column; gap: 2px; font-size: .9em; }
+label.check { flex-direction: row; align-items: center; gap: 6px; }
+
+nav { display: flex; gap: 4px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+nav .spacer { flex: 1; }
+.tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.login { max-width: 340px; margin: 15vh auto; display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; align-items: end; }
+form.inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+
+/* --- week view --- */
+.weekbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.weekbar h2 { margin: 0 6px; }
+.summary { font-weight: 600; margin: 8px 0; }
+.summary.bad { color: var(--bad); } .summary.good { color: var(--good); }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.day h3 { margin: 0 0 6px; }
+.day.today h3 { color: var(--accent); }
+.away { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 2px 6px; margin: 0 0 6px; font-size: .85em; }
+.cell { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+.cell.short { border-left-color: var(--bad); }
+.cell header { display: flex; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+.need { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; margin: 6px 0; }
+.need select, .need input { padding: 2px 4px; }
+.need input { width: 3.5em; }
+.need label { flex-direction: row; align-items: center; gap: 4px; }
+.staff { list-style: none; padding: 0; margin: 0 0 6px; }
+.staff li { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.staff li.out { text-decoration: line-through; color: var(--muted); }
+.gap { display: block; width: 100%; text-align: left; background: var(--bad-bg); color: var(--bad); border-color: transparent; margin-bottom: 4px; font-weight: 600; }
+
+.tag { font-size: .8em; padding: 1px 6px; border-radius: 99px; background: var(--line); text-decoration: none; display: inline-block; }
+.tag.bad, .tag.declined { background: var(--bad-bg); color: var(--bad); }
+.tag.warn, .tag.asked { background: var(--warn-bg); color: var(--warn); }
+.tag.accepted { background: var(--good-bg); color: var(--good); }
+
+/* --- dialogs --- */
+dialog { width: min(720px, 96vw); max-height: 90vh; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); padding: 18px; }
+dialog::backdrop { background: rgb(0 0 0 / .4); }
+dialog .close { float: right; font-size: 1.5em; }
+.cands, .log { list-style: none; padding: 0; }
+.cand { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cand.blocked { opacity: .6; }
+.cand .actions { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+
+/* --- people table --- */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); }
+tr.inactive { color: var(--muted); }
+
+@media (max-width: 900px) {
+  .week { grid-template-columns: 1fr; }
+  main { padding: 8px; }
+}
